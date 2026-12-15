@@ -1,5 +1,5 @@
-﻿// غيّر رقم الإصدار عند تعديل أي ملف ليحصل المستخدمون على النسخة الجديدة
-const CACHE = 'bac-plan-v4';
+// غيّر رقم الإصدار عند تعديل أي ملف
+const CACHE = 'bac-plan-v5';
 const ASSETS = [
   './',
   'index.html',
@@ -11,7 +11,11 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
@@ -22,21 +26,29 @@ self.addEventListener('activate', e => {
   );
 });
 
-// من الذاكرة أولاً، مع تحديث النسخة المخزّنة في الخلفية عند توفر الإنترنت
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
 
+  // الصفحة: من الإنترنت أولاً لتظهر التعديلات فوراً، ومن الذاكرة عند انقطاع النت
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put('index.html', copy));
+          return res;
+        })
+        .catch(() => caches.match('index.html').then(r => r || caches.match('./')))
+    );
+    return;
+  }
+
+  // باقي الملفات: من الذاكرة أولاً
   e.respondWith(
-    caches.open(CACHE).then(async cache => {
-      const cached = await cache.match(req, { ignoreSearch: true }) ||
-        (req.mode === 'navigate' ? await cache.match('index.html') : undefined);
-      const network = fetch(req).then(res => {
-        if (res && res.ok) cache.put(req, res.clone());
-        return res;
-      }).catch(() => cached);
-      if (cached) { e.waitUntil(network); return cached; }
-      return network;
-    })
+    caches.match(req, { ignoreSearch: true }).then(cached => cached || fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    }))
   );
 });

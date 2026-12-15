@@ -1,9 +1,9 @@
 ﻿<!DOCTYPE html>
+<meta charset="UTF-8">
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -11,157 +11,235 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="خطة البكالوريا">
-<title>خطة البكالوريا 🎯</title>
+<title>خطة البكالوريا - 18 يوم</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#293950;--text:#edf3fb;--muted:#9aabc0;--accent:#70a5ff;--green:#4fd1a1;--yellow:#f6c96b;--red:#ff7777}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#172943 0%,var(--bg) 58%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.65}
-.wrap{max-width:920px;margin:auto;padding:22px 15px 50px}
-header{padding:22px 20px;background:linear-gradient(135deg,#1b3150,#142236);border:1px solid var(--line);border-radius:22px;margin-bottom:16px}
-h1{font-size:26px;margin:0 0 5px} .sub{color:var(--muted);font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.stat{background:#101b2b;border:1px solid var(--line);padding:12px;border-radius:15px;text-align:center}
-.stat b{display:block;font-size:23px;color:var(--accent)}.stat span{font-size:12px;color:var(--muted)}
-.progressbox{background:#0d1726;border:1px solid var(--line);padding:13px;border-radius:14px}
-.progressline{height:10px;background:#26364c;border-radius:20px;overflow:hidden;margin-top:8px}
-#bar{height:100%;width:0;background:linear-gradient(90deg,#4fd1a1,#70a5ff);transition:width .2s}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
-button,select{font:inherit;border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:var(--panel2);color:var(--text);cursor:pointer}
-button:hover{border-color:var(--accent)}button.primary{background:#244d83;border-color:#3769a8}
-select{min-width:125px}
-.day{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
-.dayhead{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:right;background:transparent;border:0;border-radius:0;padding:14px 16px}
-.daytitle{font-weight:bold}.date{color:var(--muted);font-size:12px}.daymeta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px}
-.tasks{padding:0 15px 13px;border-top:1px solid var(--line)}
-.task{display:flex;gap:10px;align-items:flex-start;padding:11px 3px;border-bottom:1px solid rgba(41,57,80,.65)}
-.task:last-child{border-bottom:0}
-.task input{width:19px;height:19px;margin:4px 0 0;accent-color:var(--green);flex-shrink:0}
-.task label{flex:1;cursor:pointer}.task.done label{text-decoration:line-through;color:#8293a9}
-.subject{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin-left:5px;background:#263a56;color:#b9d2f7}
-.subject.science{background:#173d3a;color:#8de4c7}.subject.math{background:#342c59;color:#c7b9ff}.subject.physics{background:#49351f;color:#ffd18a}.subject.chem{background:#4a2b3e;color:#ffb5d4}.subject.arabic{background:#34412a;color:#d2e99b}.subject.review{background:#3c3d47;color:#e0e2ee}
-.note{color:var(--muted);font-size:13px;margin:15px 2px}
-.exam{border:1px solid #66512b;background:#2a2418;border-radius:16px;padding:15px;margin-top:18px}
-.exam h2{font-size:17px;margin:0 0 5px;color:var(--yellow)}
-.empty{padding:25px;text-align:center;color:var(--muted);display:none}
-@media(max-width:520px){.wrap{padding:13px 10px 35px}h1{font-size:22px}.stats{gap:7px}.stat{padding:9px 5px}.stat b{font-size:20px}.dayhead{padding:12px}.toolbar button{flex:1}.daymeta{gap:5px}}
+body{margin:0;background:#0b1220;color:#eef4ff;font-family:system-ui,Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:auto;padding:20px 14px 45px}
+header{background:linear-gradient(135deg,#1b344c,#121d2e);border:1px solid #2a3a53;border-radius:22px;padding:22px}
+.tag{color:#72d6b2;font-weight:700;font-size:13px}
+h1{margin:4px 0;font-size:29px}
+.muted{color:#9aabc4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.stat{background:#0b1727;border:1px solid #2a3a53;border-radius:14px;padding:10px}
+.stat b{display:block;color:#72d6b2;font-size:23px}
+.stat small{color:#9aabc4}
+.bar{height:10px;background:#29394d;border-radius:20px;margin-top:15px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#72d6b2;transition:.2s}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tools button,.tools select{background:#1a2940;color:#eef4ff;border:1px solid #344760;border-radius:11px;padding:9px 12px;font:inherit}
+.day{background:#131e30;border:1px solid #2a3a53;border-radius:16px;margin:10px 0;overflow:hidden}
+.head{padding:13px 15px;display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+.head h2{font-size:16px;margin:0}
+.count{color:#72d6b2;font-size:12px;white-space:nowrap}
+.tasks{padding:0 14px 8px;border-top:1px solid #2a3a53}
+.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #26364b}
+.task:last-child{border:0}
+.task input{width:19px;height:19px;accent-color:#72d6b2;margin-top:4px;flex-shrink:0}
+.task label{flex:1;cursor:pointer}
+.task.done label{color:#8193a9;text-decoration:line-through}
+.subject{display:inline-block;background:#263950;color:#c7d7e9;padding:2px 7px;border-radius:7px;font-size:11px;margin-left:5px}
+.duration{font-size:12px;color:#f2c879;white-space:nowrap}
+.note{font-size:13px;color:#9aabc4}
+footer{text-align:center;color:#8b9bb1;font-size:12px;margin-top:24px}
+@media(max-width:500px){
+h1{font-size:25px}
+.duration{font-size:11px}
+.stat{padding:8px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
-  <h1>خطة البكالوريا 🎯</h1>
-  <div class="sub">خطة الإنقاذ — 17 يوم دراسة، مع تخصيص 1 و2 كانون الثاني للمادة الأولى.</div>
-  <div class="stats">
-    <div class="stat"><b id="doneCount">0</b><span>مهام منجزة</span></div>
-    <div class="stat"><b id="totalCount">0</b><span>إجمالي المهام</span></div>
-    <div class="stat"><b id="percent">0%</b><span>نسبة الإنجاز</span></div>
-  </div>
-  <div class="progressbox">
-    <div style="display:flex;justify-content:space-between;gap:10px"><strong>تقدمك بالخطة</strong><span id="progressText" class="sub">0 من 0</span></div>
-    <div class="progressline"><div id="bar"></div></div>
-  </div>
+<div class="tag">مساحتك الدراسية الخاصة</div>
+<h1>خطة البكالوريا 🎯</h1>
+<div class="muted">18 يوم من التنظيم والإنجاز — علّم على كل مهمة بعد ما تخلصها.</div>
+
+<div class="stats">
+<div class="stat"><b id="pct">0%</b><small>إنجاز الخطة</small></div>
+<div class="stat"><b id="done">0</b><small>مهام منجزة</small></div>
+<div class="stat"><b id="left">0</b><small>مهام متبقية</small></div>
+</div>
+<div class="bar"><i id="fill"></i></div>
 </header>
 
-<div class="toolbar">
-  <select id="filter" aria-label="تصفية المهام">
-    <option value="all">كل الأيام</option>
-    <option value="todo">المهام المتبقية</option>
-    <option value="done">الأيام المكتملة</option>
-  </select>
-  <button id="openAll">فتح كل الأيام</button>
-  <button id="closeAll">إغلاق الكل</button>
-  <button id="reset" class="primary">تصفير التقدم</button>
+<div class="tools">
+<select id="filter">
+<option value="all">كل الأيام</option>
+<option value="todo">المتبقي</option>
+<option value="done">المنجز</option>
+</select>
+<button id="open">فتح كل الأيام</button>
+<button id="reset">تصفير العلامات</button>
 </div>
-<div id="schedule"></div>
-<div id="empty" class="empty">ما في أيام مطابقة للتصفية الحالية.</div>
 
-<section class="exam">
-  <h2>📌 1 و2 كانون الثاني — المادة الأولى</h2>
-  <div class="sub">اليومان مخصصان لمراجعة المادة الأولى وحل نموذج امتحاني. أضف مهامك هنا عند تحديد المادة.</div>
-  <div class="task"><input type="checkbox" id="exam1"><label for="exam1">مراجعة شاملة للمادة الأولى</label></div>
-  <div class="task"><input type="checkbox" id="exam2"><label for="exam2">حل نموذج امتحاني وتصحيح الأخطاء</label></div>
-</section>
-<p class="note">يُحفظ تقدمك تلقائياً على نفس الجهاز والمتصفح. إذا فتحت الصفحة على جهاز آخر فلن تنتقل العلامات إليه.</p>
+<p class="note">
+المدد تقريبية (حوالي 8 إلى 9 ساعات باليوم). يوم 28 كانون الأول للتعويض والمراجعة. وإذا ما خلصت مهمة، انقلها لليوم التالي ولا تعتبرها منجزة.
+</p>
+
+<main id="schedule"></main>
+
+<footer>
+تُحفظ علامات الإنجاز تلقائياً على نفس المتصفح والجهاز.
+</footer>
 </div>
+
 <script>
 const days = [
-{date:"14 كانون الأول",tasks:[["علوم","الجهاز العصبي — الدرس 1","science"],["علوم","الجهاز العصبي — الدرس 2","science"],["رياضيات","المتتاليات الحسابية والهندسية","math"],["كيمياء","الكيمياء النووية","chem"]]},
-{date:"15 كانون الأول",tasks:[["علوم","الجهاز العصبي — الدرس 3","science"],["رياضيات","غايات التوابع والنهايات","math"],["فيزياء","الحركة التوافقية البسيطة","physics"]]},
-{date:"16 كانون الأول",tasks:[["علوم","الجهاز العصبي — الدرس 4","science"],["علوم","الجهاز العصبي — الدرس 5","science"],["رياضيات","العمليات على النهايات","math"],["كيمياء","الغازات","chem"]]},
-{date:"17 كانون الأول",tasks:[["علوم","الجهاز العصبي — الدرس 6","science"],["رياضيات","الاستمرار","math"],["فيزياء","نواس الفتل","physics"]]},
-{date:"18 كانون الأول",tasks:[["علوم","الجهاز العصبي — الدرس 7","science"],["علوم","الجهاز العصبي — الدرس 8","science"],["رياضيات","الاشتقاق","math"],["كيمياء","سرعة التفاعل الكيميائي","chem"]]},
-{date:"19 كانون الأول",tasks:[["علوم","الجهاز العصبي — الدرس 9","science"],["رياضيات","تطبيقات الاشتقاق","math"],["فيزياء","ميكانيك الموائع","physics"]]},
-{date:"20 كانون الأول",tasks:[["علوم","الجهاز العصبي — الدرس 10","science"],["علوم","الجهاز العصبي — الدرس 11","science"],["رياضيات","مسائل النهايات والاشتقاق","math"],["كيمياء","التوازن الكيميائي","chem"]]},
-{date:"21 كانون الأول",tasks:[["علوم","مستقبلات الجلد والتذوق","science"],["رياضيات","الأعداد العقدية","math"],["فيزياء","المغناطيسية","physics"]]},
-{date:"22 كانون الأول",tasks:[["علوم","مستقبلات الشم","science"],["رياضيات","الأعداد العقدية وتطبيقاتها","math"],["عربي","الوحدة الأولى","arabic"]]},
-{date:"23 كانون الأول",tasks:[["علوم","مستقبلات العين","science"],["رياضيات","المسافة في الفراغ","math"],["فيزياء","فعل الحقل المغناطيسي في التيار الكهربائي","physics"]]},
-{date:"24 كانون الأول",tasks:[["علوم","مستقبلات الأذن","science"],["رياضيات","مركز الأبعاد المتناسبة","math"],["فيزياء","التحريض الكهرطيسي","physics"]]},
-{date:"25 كانون الأول",tasks:[["علوم","الغدد الصماء — الدرس الأول","science"],["رياضيات","مراجعة المتتاليات","math"],["عربي","الوحدة الثانية","arabic"]]},
-{date:"26 كانون الأول",tasks:[["علوم","الغدد الصماء — الدرس الثاني","science"],["رياضيات","مراجعة النهايات والاستمرار","math"],["فيزياء","الدارات المهتزة والتيارات عالية التواتر","physics"]]},
-{date:"27 كانون الأول",tasks:[["علوم","الغدد الصماء — الدرس الثالث","science"],["رياضيات","مراجعة الاشتقاق","math"],["فيزياء","التيار المتناوب الجيبي","physics"]]},
-{date:"28 كانون الأول",tasks:[["علوم","الغدد الصماء — الدرس الرابع","science"],["رياضيات","مراجعة الأعداد العقدية والهندسة","math"],["فيزياء","المحولات الكهربائية","physics"]]},
-{date:"29 كانون الأول",tasks:[["علوم","التكاثر — الدرس الأول","science"],["علوم","التكاثر — الدرس الثاني","science"],["رياضيات","نموذج رياضيات","math"],["كيمياء","مراجعة الكيمياء","chem"]]},
-{date:"30 كانون الأول",tasks:[["علوم","التكاثر — الدرس الثالث","science"],["علوم","التكاثر — الدرس الرابع","science"],["رياضيات","تصحيح النموذج ومراجعة نقاط الضعف","math"],["عربي","الوحدة الثالثة","arabic"]]}
+["الأربعاء 16 كانون الأول", [["علوم", "الجهاز العصبي — الدرس 1 و2", "2.5 ساعة"], ["رياضيات", "عموميات المتتاليات + الحسابية والهندسية", "2.5 ساعة"], ["فيزياء", "الحركة التوافقية البسيطة", "2 ساعة"], ["كيمياء", "الكيمياء النووية", "1.5 ساعة"]]],
+["الخميس 17 كانون الأول", [["علوم", "الجهاز العصبي — الدرس 3 و4", "2.5 ساعة"], ["رياضيات", "البرهان بالتدريج + تمارين المتتاليات", "2.5 ساعة"], ["فيزياء", "نواس الفتل (الاهتزازات الجيبية الدورانية)", "2 ساعة"], ["عربي", "الوحدة 1", "1.5 ساعة"]]],
+["الجمعة 18 كانون الأول", [["علوم", "الجهاز العصبي — الدرس 5 و6", "2.5 ساعة"], ["رياضيات", "نهاية تابع عند اللانهاية وعند عدد حقيقي", "2.5 ساعة"], ["فيزياء", "الاهتزازات غير التوافقية (النواس الثقلي)", "2 ساعة"], ["كيمياء", "الغازات", "1.5 ساعة"]]],
+["السبت 19 كانون الأول", [["علوم", "الجهاز العصبي — الدرس 7 و8", "2.5 ساعة"], ["رياضيات", "العمليات على النهايات + مبرهنات المقارنة", "2.5 ساعة"], ["فيزياء", "ميكانيك الموائع", "2 ساعة"], ["عربي", "الوحدة 1 — تطبيقات", "1 ساعة"], ["لغات ودين", "مراجعة خفيفة", "30 دقيقة"]]],
+["الأحد 20 كانون الأول", [["علوم", "الجهاز العصبي — الدرس 9 و10", "2.5 ساعة"], ["رياضيات", "نهاية التابع المركّب + المقارب المائل", "2.5 ساعة"], ["فيزياء", "النسبية الخاصة + مسائل الوحدة 1", "2 ساعة"], ["كيمياء", "سرعة التفاعل", "1.5 ساعة"]]],
+["الاثنين 21 كانون الأول", [["علوم", "الجهاز العصبي — الدرس 11 + أسئلة على العصبية", "2.5 ساعة"], ["رياضيات", "الاستمرار + حل المعادلات", "2.5 ساعة"], ["فيزياء", "المغناطيسية", "2 ساعة"], ["كيمياء", "التوازن الكيميائي", "1.5 ساعة"]]],
+["الثلاثاء 22 كانون الأول", [["علوم", "مستقبلات الجلد والتذوق", "2.5 ساعة"], ["رياضيات", "الاشتقاق: التعاريف + المشتقات المألوفة", "2.5 ساعة"], ["فيزياء", "فعل الحقل المغناطيسي في التيار الكهربائي", "2 ساعة"], ["عربي", "الوحدة 2", "1.5 ساعة"]]],
+["الأربعاء 23 كانون الأول", [["علوم", "مستقبلات الشم + مراجعة العصبية", "2.5 ساعة"], ["رياضيات", "تطبيقات الاشتقاق + اشتقاق المركّب + المراتب العليا", "3 ساعات"], ["فيزياء", "التحريض الكهرطيسي", "2 ساعة"], ["كيمياء", "مراجعة النووية والغازات", "1 ساعة"], ["لغات ودين", "مراجعة خفيفة", "30 دقيقة"]]],
+["الخميس 24 كانون الأول", [["علوم", "العين", "3 ساعات"], ["رياضيات", "نهاية متتالية + مبرهنات تخص النهايات", "2.5 ساعة"], ["فيزياء", "الدارات المهتزة والتيارات عالية التواتر", "2 ساعة"], ["عربي", "الوحدة 2 — تطبيقات", "1 ساعة"]]],
+["الجمعة 25 كانون الأول", [["علوم", "الأذن", "3 ساعات"], ["رياضيات", "تقارب المتتاليات المطردة + المتتاليات المتجاورة", "2.5 ساعة"], ["فيزياء", "التيار المتناوب الجيبي", "2 ساعة"], ["كيمياء", "مراجعة سرعة التفاعل والتوازن", "1 ساعة"]]],
+["السبت 26 كانون الأول", [["علوم", "الغدد — الدرس 1", "3 ساعات"], ["رياضيات", "المسافة + مركز الأبعاد المتناسبة + التعامد في الفراغ", "2.5 ساعة"], ["فيزياء", "المحولات + مسائل الوحدة 2", "2 ساعة"], ["عربي", "الوحدة 3", "1 ساعة"]]],
+["الأحد 27 كانون الأول", [["علوم", "الغدد — الدرس 2", "3 ساعات"], ["رياضيات", "المعادلة الديكارتية للمستوي + التمثيلات الوسيطية", "2.5 ساعة"], ["فيزياء", "الأمواج المستقرة العرضية", "2 ساعة"], ["عربي", "الوحدة 3 — تطبيقات", "1 ساعة"]]],
+["الاثنين 28 كانون الأول — يوم تعويض", [["تعويض", "أكمل أي مهمة متأخرة من الأيام السابقة", "1 ساعة"], ["علوم", "الغدد — الدرس 3 و4", "3.5 ساعة"], ["رياضيات", "تقاطع المستقيمات والمستويات", "2 ساعة"], ["فيزياء", "الأمواج المستقرة الطولية", "1.5 ساعة"]]],
+["الثلاثاء 29 كانون الأول", [["علوم", "التكاثر — الدرس 1 و2", "3.5 ساعة"], ["رياضيات", "تقاطع ثلاثة مستويات + الأعداد العقدية: المجموعة والمرافق", "2.5 ساعة"], ["فيزياء", "مسائل شاملة على الوحدة 1 والوحدة 2", "1.5 ساعة"], ["كيمياء", "أسئلة شاملة على الوحدات الثلاث", "1 ساعة"]]],
+["الأربعاء 30 كانون الأول", [["علوم", "التكاثر — الدرس 3 و4", "3.5 ساعة"], ["رياضيات", "الشكل المثلثي + الطويلة والزاوية", "2.5 ساعة"], ["فيزياء", "مسائل الوحدة 2 والوحدة 3", "1.5 ساعة"], ["عربي", "مراجعة الوحدات الثلاث", "1 ساعة"]]],
+["الخميس 31 كانون الأول", [["علوم", "مراجعة تراكمية شاملة + أسئلة على كل العلوم", "3 ساعات"], ["رياضيات", "نموذج شامل + تصحيح الأخطاء", "2.5 ساعة"], ["فيزياء", "نموذج شامل + تصحيح الأخطاء", "2 ساعة"], ["كيمياء", "نموذج شامل + تصحيح الأخطاء", "1 ساعة"]]],
+["الجمعة 1 كانون الثاني", [["المادة الأولى في الامتحان", "مراجعة شاملة (بدون دروس جديدة)", "4 ساعات"], ["المادة الأولى في الامتحان", "حل أسئلة شاملة وتثبيت الصعب", "2.5 ساعة"], ["المادة الأولى في الامتحان", "مراجعة نقاط الضعف", "1 ساعة"]]],
+["السبت 2 كانون الثاني", [["المادة الأولى في الامتحان", "مراجعة نهائية شاملة", "4 ساعات"], ["المادة الأولى في الامتحان", "حل نموذج امتحاني كامل وتصحيح الأخطاء", "2.5 ساعة"], ["المادة الأولى في الامتحان", "مراجعة أخيرة للنقاط الصعبة", "1 ساعة"]]]
 ];
-const KEY="bac17dayPlan_v1";
-let saved={};
-try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){saved={}}
-const schedule=document.getElementById("schedule");
-const filter=document.getElementById("filter");
-function taskId(d,t){return "d"+d+"t"+t}
-function render(){
- schedule.innerHTML="";
- days.forEach((day,di)=>{
-   const ids=day.tasks.map((_,ti)=>taskId(di,ti));
-   const completed=ids.filter(id=>saved[id]).length;
-   const allDone=completed===ids.length;
-   const mode=filter.value;
-   if(mode==="todo" && allDone) return;
-   if(mode==="done" && !allDone) return;
-   const card=document.createElement("section");card.className="day";
-   const head=document.createElement("button");head.className="dayhead";
-   head.innerHTML=`<span><span class="daytitle">اليوم ${di+1}</span><br><span class="date">${day.date}</span></span><span class="daymeta"><span>${completed}/${ids.length} مهام</span><span>${allDone?"✓":"⌄"}</span></span>`;
-   const body=document.createElement("div");body.className="tasks";
-   day.tasks.forEach((task,ti)=>{
-     const id=taskId(di,ti),row=document.createElement("div");row.className="task"+(saved[id]?" done":"");
-     const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!saved[id];cb.id=id;
-     cb.addEventListener("change",()=>{saved[id]=cb.checked;localStorage.setItem(KEY,JSON.stringify(saved));render()});
-     const label=document.createElement("label");label.htmlFor=id;
-     label.innerHTML=`<span class="subject ${task[2]}">${task[0]}</span>${task[1]}`;
-     row.append(cb,label);body.append(row);
-   });
-   head.addEventListener("click",()=>{body.hidden=!body.hidden;head.querySelector(".daymeta span:last-child").textContent=body.hidden?"⌄":"⌃"});
-   card.append(head,body);schedule.append(card);
- });
- document.getElementById("empty").style.display=schedule.children.length?"none":"block";
- updateStats();
+
+const key='bac-tracker-v3';
+let marks={};
+
+try{
+marks=JSON.parse(localStorage.getItem(key)||'{}');
+}catch(e){
+marks={};
 }
-function updateStats(){
- let total=0,done=0;
- days.forEach((d,di)=>d.tasks.forEach((_,ti)=>{total++;if(saved[taskId(di,ti)])done++}));
- ["exam1","exam2"].forEach(id=>{total++;if(localStorage.getItem(KEY+"_"+id)==="1")done++});
- const p=total?Math.round(done/total*100):0;
- document.getElementById("doneCount").textContent=done;
- document.getElementById("totalCount").textContent=total;
- document.getElementById("percent").textContent=p+"%";
- document.getElementById("progressText").textContent=done+" من "+total;
- document.getElementById("bar").style.width=p+"%";
+
+const root=document.getElementById('schedule');
+
+function taskId(d,t){
+return d+'_'+t;
 }
-filter.addEventListener("change",render);
-document.getElementById("openAll").onclick=()=>document.querySelectorAll(".tasks").forEach(x=>x.hidden=false);
-document.getElementById("closeAll").onclick=()=>document.querySelectorAll(".tasks").forEach(x=>x.hidden=true);
-document.getElementById("reset").onclick=()=>{
- if(confirm("متأكد أنك تريد تصفير كل علامات الإنجاز؟")){
-   saved={};localStorage.removeItem(KEY);
-   ["exam1","exam2"].forEach(id=>localStorage.removeItem(KEY+"_"+id));
-   render();
- }
-};
-["exam1","exam2"].forEach(id=>{
- const el=document.getElementById(id);el.checked=localStorage.getItem(KEY+"_"+id)==="1";
- el.addEventListener("change",()=>{localStorage.setItem(KEY+"_"+id,el.checked?"1":"0");updateStats()});
+
+function stats(){
+let total=0,completed=0;
+
+days.forEach((day,di)=>{
+day[1].forEach((task,ti)=>{
+total++;
+if(marks[taskId(di,ti)])completed++;
 });
-render();
+});
+
+let percent=Math.round(completed/total*100);
+
+document.getElementById('pct').textContent=percent+'%';
+document.getElementById('done').textContent=completed;
+document.getElementById('left').textContent=total-completed;
+document.getElementById('fill').style.width=percent+'%';
+}
+
+function draw(){
+root.innerHTML='';
+const filter=document.getElementById('filter').value;
+
+days.forEach((day,di)=>{
+const selected=day[1].map((task,ti)=>({
+task,ti,done:!!marks[taskId(di,ti)]
+})).filter(item=>{
+if(filter==='done')return item.done;
+if(filter==='todo')return !item.done;
+return true;
+});
+
+if(selected.length===0)return;
+
+const completed=day[1].filter((task,ti)=>
+marks[taskId(di,ti)]
+).length;
+
+const section=document.createElement('section');
+section.className='day';
+
+const heading=document.createElement('div');
+heading.className='head';
+
+const title=document.createElement('h2');
+title.textContent='اليوم '+(di+1)+' · '+day[0];
+
+const count=document.createElement('span');
+count.className='count';
+count.textContent=completed+'/'+day[1].length+' مكتمل';
+
+heading.append(title,count);
+
+const list=document.createElement('div');
+list.className='tasks';
+
+selected.forEach(item=>{
+const row=document.createElement('div');
+row.className='task'+(item.done?' done':'');
+
+const checkbox=document.createElement('input');
+checkbox.type='checkbox';
+checkbox.checked=item.done;
+
+const checkboxId=taskId(di,item.ti);
+checkbox.id=checkboxId;
+
+checkbox.onchange=()=>{
+marks[checkboxId]=checkbox.checked;
+localStorage.setItem(key,JSON.stringify(marks));
+draw();
+};
+
+const label=document.createElement('label');
+label.htmlFor=checkboxId;
+
+const subject=document.createElement('span');
+subject.className='subject';
+subject.textContent=item.task[0];
+
+label.append(subject,document.createTextNode(item.task[1]));
+
+const duration=document.createElement('span');
+duration.className='duration';
+duration.textContent=item.task[2];
+
+row.append(checkbox,label,duration);
+list.append(row);
+});
+
+heading.onclick=()=>{
+list.hidden=!list.hidden;
+};
+
+section.append(heading,list);
+root.append(section);
+});
+
+stats();
+}
+
+document.getElementById('filter').onchange=draw;
+
+document.getElementById('open').onclick=()=>{
+document.querySelectorAll('.tasks').forEach(list=>{
+list.hidden=false;
+});
+};
+
+document.getElementById('reset').onclick=()=>{
+if(confirm('هل أنت متأكد من تصفير جميع علامات الإنجاز؟')){
+marks={};
+localStorage.removeItem(key);
+draw();
+}
+};
+
+draw();
 </script>
 <script>
 if('serviceWorker' in navigator){
